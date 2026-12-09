@@ -17,7 +17,19 @@
             <span class="logo-badge">♪</span>
             <span>Альбомы</span>
         </a>
-        <div class="ms-auto">
+        <div class="ms-auto d-flex align-items-center gap-3">
+            {{-- Ссылки для ЛР5 --}}
+            <a href="{{ route('friends.index') }}" class="btn btn-outline-light btn-sm">Друзья</a>
+            <a href="{{ route('users.index') }}" class="btn btn-outline-light btn-sm">Пользователи</a>
+            
+            @auth
+                <span class="text-white">Привет, {{ auth()->user()->name }}!</span>
+                <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-link text-white text-decoration-none p-0">Выйти</button>
+                </form>
+            @endauth
+
             <a href="{{ route('albums.create') }}" class="btn btn-load">Добавить</a>
         </div>
     </div>
