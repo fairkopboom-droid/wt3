@@ -100,4 +100,18 @@ class AlbumController extends Controller
         $album->delete();
         return redirect()->route('albums.index')->with('success', 'Альбом удалён.');
     }
+
+    public function userAlbums($username)
+    {
+        $user = \App\Models\User::where('name', $username)->firstOrFail();
+        
+        if (auth()->user()->is_admin) {
+            $albums = $user->albums()->withTrashed()->latest()->paginate(10);
+        } else {
+            $albums = $user->albums()->latest()->paginate(10);
+        }
+        
+        return view('albums.index', compact('albums', 'user'));
+    }
+
 }
