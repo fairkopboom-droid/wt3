@@ -30,4 +30,10 @@ class Album extends Model
         }
         return array_filter(array_map('trim', explode("\n", $this->tracks)));
     }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+    
 }
